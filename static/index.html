@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8e8">
+<title>MATARA — Teman Berpikir, Sahabat Matematika</title>
+<link rel="icon" href="/static/assets/matara-logo.webp?v=15" type="image/webp">
+<link rel="stylesheet" href="/static/styles.css?v=21.2">
+</head>
+<body>
+<div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="MATARA beranda">
+    <img src="/static/assets/matara-logo.webp?v=15" width="53" height="53" alt="Logo MATARA">
+    <span class="brand-title"><strong>MATARA</strong><small>Teman berpikir matematika</small></span>
+  </a>
+  <div class="top-tools">
+  <div class="font-tools" role="group" aria-label="Ukuran tulisan">
+    <button type="button" id="fontDown" title="Perkecil tulisan" aria-label="Perkecil tulisan">A−</button>
+    <span class="font-label" id="fontLabel">100%</span>
+    <button type="button" id="fontUp" title="Perbesar tulisan" aria-label="Perbesar tulisan">A+</button>
+  </div>
+  <div class="connection-group">
+    <div class="connection-state" aria-live="polite"><span id="connectionDot" class="connection-dot"></span><div><strong id="connectionTitle">Memeriksa Ollama...</strong><small id="connectionSub">Model MATARA-v10:latest</small><span id="readyMeter" class="ready-meter hidden"><i></i></span></div></div>
+    <div class="connect-buttons hidden" id="connectButtons"><button type="button" class="btn btn-blue" id="connectBtn">Konek</button><button type="button" class="btn btn-outline" id="disconnectBtn">Diskonek</button></div>
+  </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Pendamping belajar">
+  <div class="sidebar-topline"><span class="tiny-star">✦</span> TUTOR MATEMATIKA SD <span class="tiny-star">✦</span></div>
+  <div class="sidebar-heading">Halo, teman pintar! <span aria-hidden="true">🌟</span></div>
+  <p class="sidebar-description">Aku Ara. Kita belajar matematika dengan <b>bertanya, mencoba, dan menemukan caranya bersama.</b></p>
+  <div class="role-note"><span class="role-icon">💡</span><div><strong>Teman perjalanan belajarmu</strong><small>Aku akan memberi petunjuk selangkah demi selangkah. Tidak apa-apa kalau salah, dari situ kita belajar!</small></div></div>
+  <div class="sidebar-progress"><div class="minor-header">BAGAIMANA KITA BELAJAR?</div>
+   <div class="stage-mini"><span class="stage-dot blue">1</span><div><strong>Pahami soalnya</strong><small>Apa yang diketahui dan ditanya?</small></div></div>
+   <div class="stage-mini"><span class="stage-dot yellow">2</span><div><strong>Cari idenya</strong><small>Coba satu langkah kecil</small></div></div>
+   <div class="stage-mini"><span class="stage-dot blue">3</span><div><strong>Periksa lagi</strong><small>Salah itu boleh, kita perbaiki bareng</small></div></div>
+   <div class="stage-mini"><span class="stage-dot yellow">4</span><div><strong>Simpulkan</strong><small>Ingat cara yang kamu temukan</small></div></div>
+  </div>
+  <div class="sidebar-footer"><span>✦</span> Setiap langkah kecil itu berarti!</div>
+</aside>
+<main class="main-content">
+<section id="authView" class="main-card view" aria-labelledby="authTitle">
+ <div class="mobile-mascot"><img src="/static/assets/matara-head.webp" alt="Ara menyambutmu"><strong>Hai, ayo belajar bersama! ✨</strong></div>
+ <div class="eyebrow">SELAMAT DATANG DI PETUALANGAN MATEMATIKA</div>
+ <h1 id="authTitle">Ayo mulai belajar <span class="yellow-underline">bersama Ara!</span></h1>
+ <p class="intro">Masuk dengan akunmu untuk melanjutkan obrolan, atau buat akun baru untuk menyimpan proses belajar.</p>
+ <div class="curriculum-note"><strong>Khusus untuk siswa SD kelas 4–6</strong><small>FPB dan KPK · Pecahan · Desimal dan persentase · Keliling dan luas · Volume dan luas permukaan</small></div>
+ <div class="auth-tabs" role="group" aria-label="Pilih masuk atau daftar"><button type="button" id="loginTab" class="active">Masuk</button><button type="button" id="registerTab">Daftar akun</button></div>
+ <form id="authForm" class="form-stack">
+  <label>Nama pengguna <input id="username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required placeholder="misalnya: bintang24"></label>
+  <div id="registerFields" class="hidden">
+   <label>Nama panggilan <input id="displayName" maxlength="60" autocomplete="nickname" placeholder="Nama yang ingin dipanggil" /></label>
+   <label>Kelas <select id="grade"><option value="">Pilih kelasmu</option><option value="4">Kelas 4 SD</option><option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option></select></label>
+  </div>
+  <label>Kata sandi <input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="Minimal 8 karakter"></label>
+  <button type="submit" id="authSubmit" class="btn btn-yellow btn-large">Masuk dan mulai belajar <span aria-hidden="true">→</span></button>
+ </form>
+ <p class="form-feedback hidden" role="alert" id="authError"></p><div class="trust-tip">🔒 Data akun dan percakapan disimpan secara lokal di komputer yang menjalankan MATARA.</div>
+</section>
+<section id="homeView" class="main-card view hidden" aria-labelledby="welcomeTitle">
+ <div class="eyebrow">SIAP BERPETUALANG?</div><h1 id="welcomeTitle">Hai, <span id="studentGreeting">teman</span>! 👋</h1>
+ <p class="intro">Setiap soal adalah kesempatan untuk menemukan sesuatu yang baru. Yuk, mulai dengan satu soal matematika!</p>
+ <div class="welcome-card"><img src="/static/assets/matara-head.webp" alt="Ara tersenyum"/><div><strong>Aku siap menemanimu!</strong><p>Aku akan memberi pertanyaan dan petunjuk supaya kamu bisa menemukan sendiri jawabannya.</p></div></div>
+ <div class="student-profile"><span id="profileTag">Kelas —</span></div>
+ <div class="home-actions"><button type="button" class="btn btn-yellow btn-large" id="startBtn">Mulai satu soal <span aria-hidden="true">✦</span></button><button type="button" class="btn btn-outline" id="logoutBtn">Keluar akun</button></div>
+ <p class="form-feedback hidden" role="alert" id="homeError"></p>
+ <p class="footnote">Satu sesi belajar untuk satu soal. Setelah selesai, kamu bisa memulai soal baru.</p>
+ <section class="history-card" aria-labelledby="historyTitle">
+  <div class="history-head"><h2 id="historyTitle">Riwayat belajarmu 📚</h2><button type="button" class="btn btn-outline" id="refreshHistory">Muat ulang</button></div>
+  <div id="historyList" class="history-list"><p class="history-empty">Memuat riwayat...</p></div>
+ </section>
+</section>
+<section id="chatView" class="chat-card view hidden" aria-label="Ruang belajar Ara">
+ <div class="chat-header"><div class="chat-title"><img class="avatar-hero" src="/static/assets/matara-head.webp" alt="Ara"><div><div class="eyebrow">RUANG BELAJAR</div><h1>Belajar bareng Ara <span>✦</span></h1><p id="studentLabel">Kelas — · Satu soal setiap sesi</p></div></div><div class="home-actions" style="margin:0"><button type="button" class="btn btn-outline hidden" id="backBtn">← Kembali</button><button type="button" class="btn btn-outline" id="helpBtn" aria-haspopup="dialog" aria-controls="helpModal"><span aria-hidden="true">❓</span> Bantuan</button><button type="button" class="btn btn-outline" id="finishBtn">Selesai belajar</button></div></div>
+  <div class="chat-body"><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Riwayat percakapan"></div></div>
+ <div id="readonlyBar" class="chat-bottom hidden"><div class="readonly-banner">📖 Ini rekaman sesi yang sudah selesai. Tekan <b>Kembali</b> lalu <b>Mulai satu soal</b> untuk belajar lagi.</div></div>
+ <div id="liveBar" class="chat-bottom"><div id="summaryNote" class="summary-note hidden">⭐ Ara sudah membuat rangkuman. Kamu bisa menanyakan kembali langkahnya atau memilih Selesai belajar.</div>
+   <div class="quick-prompts" id="quickPrompts"><span>Contoh pertanyaan:</span><button data-prompt="Aku mau mencari KPK dari 12 dan 18. Bisa bantu aku?">KPK 12 dan 18</button><button data-prompt="Bagaimana menghitung 3/4 + 1/2?">Penjumlahan pecahan</button><button data-prompt="Sebuah tas Rp120.000 mendapat diskon 25%. Bagaimana cara mencari harganya?">Diskon 25%</button><button data-prompt="Bagaimana menghitung luas persegi panjang yang panjangnya 15 cm dan lebarnya 8 cm?">Luas bangun datar</button></div>
+   <p id="chatError" class="form-feedback hidden" role="alert"></p>
+   <div id="typing" class="typing hidden" role="status"><img class="typing-pose" src="/static/assets/companion/02_memikirkan_jawaban.webp" alt=""><span class="typing-dots"><i></i><i></i><i></i></span> Ara sedang memikirkan petunjuk... <span id="queueInfo"></span></div>
+   <form id="chatForm" class="composer"><label class="sr-only" for="chatInput">Tulis soal atau jawaban</label><textarea id="chatInput" rows="2" maxlength="2500" placeholder="Tulis soal matematika atau jawabanmu di sini..." aria-label="Tulis soal atau jawabanmu"></textarea><button type="submit" id="sendBtn" class="btn btn-blue">Kirim <span aria-hidden="true">➤</span></button></form>
+   <div class="composer-note"><span>Ara membimbing lewat pertanyaan, bukan sekadar memberi jawaban.</span><span><kbd>Enter</kbd> kirim · <kbd>Shift+Enter</kbd> baris baru · <kbd>↑</kbd>/<kbd>↓</kbd> pesan sebelumnya</span></div>
+ </div>
+</section>
+</main>
+</div>
+<footer class="site-footer"><span>MATARA <span aria-hidden="true">✦</span> Belajar dengan rasa ingin tahu</span></footer>
+</div>
+<div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+ <div class="modal-card">
+  <div class="modal-head"><div><div class="eyebrow">PANDUAN</div><h2 id="helpTitle">Cara belajar bersama Ara</h2></div><button type="button" class="btn btn-outline" id="helpClose" aria-label="Tutup bantuan">✕</button></div>
+  <ol class="help-steps">
+   <li><span class="help-num">1</span><div><strong>Tulis soalnya</strong><p>Ketik soal matematika di kotak bawah, lalu tekan <b>Kirim</b>. Kamu juga boleh memilih salah satu <b>contoh pertanyaan</b>.</p></div></li>
+   <li><span class="help-num">2</span><div><strong>Jawab pertanyaan Ara</strong><p>Ara tidak langsung memberi jawaban. Ia bertanya dan memberi petunjuk supaya kamu menemukan caranya sendiri. Tulis idemu, walau belum yakin.</p></div></li>
+   <li><span class="help-num">3</span><div><strong>Boleh salah, kok!</strong><p>Kalau jawabanmu belum tepat, Ara akan membantu memeriksanya bersama-sama.</p></div></li>
+   <li><span class="help-num">4</span><div><strong>Kalau bingung, bilang saja</strong><p>Tulis misalnya <i>“Aku belum paham”</i> atau <i>“Boleh minta petunjuk lain?”</i>.</p></div></li>
+   <li><span class="help-num">5</span><div><strong>Sudah selesai?</strong><p>Tekan <b>Selesai belajar</b>. Satu sesi dipakai untuk satu soal. Untuk soal baru, mulai sesi baru.</p></div></li>
+  </ol>
+  <div class="help-tips"><strong>Tombol yang berguna</strong>
+   <ul><li><kbd>Enter</kbd> mengirim pesan, <kbd>Shift</kbd>+<kbd>Enter</kbd> membuat baris baru.</li><li><kbd>↑</kbd> / <kbd>↓</kbd> memanggil pesan yang pernah kamu kirim.</li><li><b>A−</b> dan <b>A+</b> di bagian atas mengubah ukuran tulisan.</li></ul></div>
+  <div class="help-tips"><strong>Ara belum menjawab?</strong><p>Lihat status di bagian atas halaman. Kalau tertulis <b>Belum terhubung</b> atau <b>Model tidak siap</b>, tekan <b>Konek</b>. Kalau masih belum bisa, panggil gurumu.</p></div>
+  <div class="modal-foot"><button type="button" class="btn btn-yellow" id="helpOk">Mengerti, ayo belajar!</button></div>
+ </div>
+</div>
+<script src="/static/app.js?v=21.1" defer></script>
+</body>
+</html>
